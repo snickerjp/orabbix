@@ -32,7 +32,7 @@ jobs:
         echo "last_month=$first_day..$last_day" >> "$GITHUB_ENV"
 
     - name: Run issue-metrics tool
-      uses: github/issue-metrics@v3
+      uses: github/issue-metrics@v5
       env:
         GH_APP_ID: ${{ secrets.GH_APP_ID }}
         GH_APP_INSTALLATION_ID: ${{ secrets.GH_APP_INSTALLATION_ID }}
@@ -64,7 +64,7 @@ jobs:
         comment: Automated report, closing.
 
     - name: Report on PRs
-      uses: github/issue-metrics@v3
+      uses: github/issue-metrics@v5
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         SEARCH_QUERY: 'repo:snickerjp/orabbix is:pr created:${{ env.last_month }} -is:draft'
